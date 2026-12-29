@@ -66,9 +66,14 @@ elif [ "$(uname)" == 'Linux' ]; then
     test -d '/home/linuxbrew/.linuxbrew/' && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
   fi
   
-  # start・open = xdg-open
-  alias start='xdg-open'
-  alias open='xdg-open'
+  # start・open = xdg-open or wsl-open
+  if type wsl-open > /dev/null 2>&1; then
+    alias start='wsl-open'
+    alias open='wsl-open'
+  else
+    alias start='xdg-open'
+    alias open='xdg-open'
+  fi
   
   # For WSL ----------------------------------------------------------------------
   
@@ -78,12 +83,6 @@ elif [ "$(uname)" == 'Linux' ]; then
       export PS1='\n\[\033[31m\][WSL] \u@\h \[\033[35m\]\D{%F %T} \[\033[33m\]\w\[\033[36m\]$(__git_ps1)\[\033[0m\]\n$ '
     else
       export PS1='\n\[\033[31m\][WSL] \[\033[32m\]\u@\h \[\033[35m\]\D{%F %T} \[\033[33m\]\w\[\033[36m\]$(__git_ps1)\[\033[0m\]\n$ '
-    fi
-    
-    # wsl-open
-    if type wsl-open > /dev/null 2>&1; then
-      alias start='wsl-open'
-      alias open='wsl-open'
     fi
   fi
   
@@ -196,6 +195,8 @@ alias ebp='vi     "${HOME}/.bash_profile"'
 alias rbp='source "${HOME}/.bash_profile"'
 alias erc='vi     "${HOME}/.bashrc"'
 alias rrc='source "${HOME}/.bashrc"'
+alias eba='vi     "${HOME}/.bash_aliases"'
+alias rba='source "${HOME}/.bash_aliases"'
 
 # SSH Config のリストを表示する
 alias sshls='grep -rh '\''^Host '\'' "${HOME}/.ssh/" | grep -v '\''*'\'' | sed '\''s/Host /ssh /'\'' | sort'
