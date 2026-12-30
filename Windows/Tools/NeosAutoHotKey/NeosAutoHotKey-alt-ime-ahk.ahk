@@ -5,6 +5,9 @@
 ; Alt キーを押している間に他のキーを打つと通常の Alt キーとして動作
 ;
 ; Author:     karakaram   http://www.karakaram.com/alt-ime-on-off
+; 
+; - MEMO : 最終更新は 2018-05-07 で更新なし
+; - https://github.com/karakaram/alt-ime-ahk/blob/master/alt-ime-ahk.ahk
 
 ; 作業フォルダを自身の位置に固定する
 SetWorkingDir %A_ScriptDir%

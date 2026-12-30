@@ -180,6 +180,17 @@ function mkcd() {
   mkdir -p "$@" && cd $_;
 }
 
+# du : カレントディレクトリ配下の全ファイルサイズを合計表示する
+function dusb() {
+  du -sb . | awk '{
+    b=$1;
+    if (b>=1073741824) printf "%.2f GB (%'\''d バイト)\n", b/1073741824, b;
+    else if (b>=1048576) printf "%.2f MB (%'\''d バイト)\n", b/1048576, b;
+    else if (b>=1024) printf "%.2f KB (%'\''d バイト)\n", b/1024, b;
+    else printf "%'\''d バイト\n", b;
+  }'
+}
+
 # grep : 検索文字列を色付けする
 alias grep='grep --color'
 alias grepinr='grep -inR'
@@ -195,8 +206,6 @@ alias ebp='vi     "${HOME}/.bash_profile"'
 alias rbp='source "${HOME}/.bash_profile"'
 alias erc='vi     "${HOME}/.bashrc"'
 alias rrc='source "${HOME}/.bashrc"'
-alias eba='vi     "${HOME}/.bash_aliases"'
-alias rba='source "${HOME}/.bash_aliases"'
 
 # SSH Config のリストを表示する
 alias sshls='grep -rh '\''^Host '\'' "${HOME}/.ssh/" | grep -v '\''*'\'' | sed '\''s/Host /ssh /'\'' | sort'

@@ -8,6 +8,11 @@
     Language:       Japanease
     Platform:       NT系
     Author:         eamat.      http://www6.atwiki.jp/eamat/
+
+    - MEMO : `IME20121110.zip` (2012-11-10 頃) から更新なし
+    - https://w.atwiki.jp/eamat/pages/17.html
+    - https://w.atwiki.jp/eamat/pages/18.html
+
 *****************************************************************************
 履歴
     2008.07.11 v1.0.47以降の 関数ライブラリスクリプト対応用にファイル名を変更
