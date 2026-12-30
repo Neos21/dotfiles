@@ -1,87 +1,87 @@
-# ================================================================================
-# ƒXƒNƒŠƒvƒg‚ğÀs‚µ‚½ƒJƒŒƒ“ƒgƒfƒBƒŒƒNƒgƒŠ‚É‚ ‚éƒtƒ@ƒCƒ‹‚É‚Â‚¢‚Ä
-# uƒƒfƒBƒA‚Ìì¬“úvuB‰e“úv‚Ì’lA‚à‚µ‚­‚Íuì¬“úvuXV“úv‚Ì‚¢‚¸‚ê‚©ŒÃ‚¢•û‚Ì’l‚æ‚è
-# uYYYY-MM-DDvƒfƒBƒŒƒNƒgƒŠ‚ğì¬‚µA‚»‚ÌƒfƒBƒŒƒNƒgƒŠ‚Éƒtƒ@ƒCƒ‹‚ğˆÚ“®‚·‚é
+ï»¿# ================================================================================
+# ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’å®Ÿè¡Œã—ãŸã‚«ãƒ¬ãƒ³ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã«ã‚ã‚‹ãƒ•ã‚¡ã‚¤ãƒ«ã«ã¤ã„ã¦
+# ã€Œãƒ¡ãƒ‡ã‚£ã‚¢ã®ä½œæˆæ—¥æ™‚ã€ã€Œæ’®å½±æ—¥æ™‚ã€ã®å€¤ã€ã‚‚ã—ãã¯ã€Œä½œæˆæ—¥æ™‚ã€ã€Œæ›´æ–°æ—¥æ™‚ã€ã®ã„ãšã‚Œã‹å¤ã„æ–¹ã®å€¤ã‚ˆã‚Š
+# ã€ŒYYYY-MM-DDã€ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’ä½œæˆã—ã€ãã®ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã«ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ç§»å‹•ã™ã‚‹
 # 
-# ex. uHOGE.jpgv¨u2019-01-31\HOGE.jpgv
+# - ä¾‹ : `HOGE.jpg` â†’ `2019-01-31\HOGE.jpg`
 # ================================================================================
 
-# ƒXƒNƒŠƒvƒg‚ğŒÄ‚Ño‚µ‚½ƒJƒŒƒ“ƒgƒfƒBƒŒƒNƒgƒŠ‚ğw’è‚·‚é
-[String]$targetDirectory = Get-Location
+# ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’å‘¼ã³å‡ºã—ãŸã‚«ãƒ¬ãƒ³ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’æŒ‡å®šã™ã‚‹
+[String]$targetDirectory = Get-Location;
 
-Write-Host "`nˆ—ŠJn : $targetDirectory"
+Write-Host "`nå‡¦ç†é–‹å§‹ : $targetDirectory";
 
-# ‘ÎÛƒfƒBƒŒƒNƒgƒŠ”z‰º‚Ìƒtƒ@ƒCƒ‹‚Ì‚İ‚ğƒtƒ‹ƒpƒX‚Åæ“¾‚·‚é
-$targetFiles = Get-ChildItem $targetDirectory | Where-Object { ! $_.PSIsContainer } | % { $_.FullName }
+# å¯¾è±¡ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªé…ä¸‹ã®ãƒ•ã‚¡ã‚¤ãƒ«ã®ã¿ã‚’ãƒ•ãƒ«ãƒ‘ã‚¹ã§å–å¾—ã™ã‚‹
+$targetFiles = Get-ChildItem $targetDirectory | Where-Object { ! $_.PSIsContainer } | % { $_.FullName };
 
-# ƒtƒ@ƒCƒ‹ƒtƒ‹ƒpƒX‚ğŒ³‚É1ƒtƒ@ƒCƒ‹‚¸‚Âˆ—‚·‚é
+# ãƒ•ã‚¡ã‚¤ãƒ«ãƒ•ãƒ«ãƒ‘ã‚¹ã‚’å…ƒã«1ãƒ•ã‚¡ã‚¤ãƒ«ãšã¤å‡¦ç†ã™ã‚‹
 foreach($targetFile in $targetFiles) {
-  # ƒfƒBƒŒƒNƒgƒŠƒpƒX‚Æƒtƒ@ƒCƒ‹–¼‚É•ªŠ„‚·‚é
-  $folderPath = Split-Path $targetFile
-  $fileName   = Split-Path $targetFile -Leaf
-  Write-Host "$folderPath : $fileName"
+  # ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªãƒ‘ã‚¹ã¨ãƒ•ã‚¡ã‚¤ãƒ«åã«åˆ†å‰²ã™ã‚‹
+  $folderPath = Split-Path $targetFile;
+  $fileName   = Split-Path $targetFile -Leaf;
+  Write-Host "$folderPath : $fileName";
   
-  $targetFileObject = Get-Item $targetFile
+  $targetFileObject = Get-Item $targetFile;
   
   if($targetFileObject.extension.toLower() -eq ".ps1") {
-    Write-Host "  PowerShell ƒXƒNƒŠƒvƒg‚Íˆ—‚µ‚È‚¢"
-    continue
+    Write-Host "  PowerShell ã‚¹ã‚¯ãƒªãƒ—ãƒˆã¯å‡¦ç†ã—ãªã„";
+    continue;
   }
   
-  # ƒVƒFƒ‹ƒIƒuƒWƒFƒNƒg‚ğì¬‚·‚é
-  $shell       = New-Object -ComObject Shell.Application
-  $shellFolder = $shell.namespace($folderPath)
-  $shellFile   = $shellFolder.parseName($fileName)
+  # ã‚·ã‚§ãƒ«ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã™ã‚‹
+  $shell       = New-Object -ComObject Shell.Application;
+  $shellFolder = $shell.namespace($folderPath);
+  $shellFile   = $shellFolder.parseName($fileName);
   
-  # Ú×ƒvƒƒpƒeƒB‚©‚çƒŠƒl[ƒ€‚Ég—p‚·‚éƒvƒƒpƒeƒB–¼‚Æ’l‚ğæ“¾‚·‚é
-  $selectedPropertyNo    = ""
-  $selectedPropertyName  = ""
-  $selectedPropertyValue = ""
+  # è©³ç´°ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã‹ã‚‰ãƒªãƒãƒ¼ãƒ ã«ä½¿ç”¨ã™ã‚‹ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£åã¨å€¤ã‚’å–å¾—ã™ã‚‹
+  $selectedPropertyNo    = "";
+  $selectedPropertyName  = "";
+  $selectedPropertyValue = "";
   
-  # Ú×ƒvƒƒpƒeƒB‚ğ—ñ‹“‚·‚é : “K“–‚É310€–Ú
+  # è©³ç´°ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã‚’åˆ—æŒ™ã™ã‚‹ : é©å½“ã«310é …ç›®
   for($i = 0; $i -lt 310; $i++) {
-    $propertyName  = $shellFolder.getDetailsOf($Null, $i)
-    if($propertyName -eq "ƒƒfƒBƒA‚Ìì¬“ú" -or $propertyName -eq "B‰e“ú") {
-      $propertyValue = $shellFolder.getDetailsOf($shellFile, $i)
+    $propertyName = $shellFolder.getDetailsOf($Null, $i);
+    if($propertyName -eq "ãƒ¡ãƒ‡ã‚£ã‚¢ã®ä½œæˆæ—¥æ™‚" -or $propertyName -eq "æ’®å½±æ—¥æ™‚") {
+      $propertyValue = $shellFolder.getDetailsOf($shellFile, $i);
       if($propertyValue) {
-        # w’è‚ÌƒvƒƒpƒeƒB‚É’l‚ª‚ ‚Á‚½ê‡‚Ì‚İæ“¾‚·‚é
-        $selectedPropertyNo    = $i
-        $selectedPropertyName  = $propertyName
-        $selectedPropertyValue = $propertyValue
-        break
+        # æŒ‡å®šã®ãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã«å€¤ãŒã‚ã£ãŸå ´åˆã®ã¿å–å¾—ã™ã‚‹
+        $selectedPropertyNo    = $i;
+        $selectedPropertyName  = $propertyName;
+        $selectedPropertyValue = $propertyValue;
+        break;
       }
     }
   }
   
-  $dateTimeStr = "0000-00-00"
+  $dateTimeStr = "0000-00-00";
   
   if(! $selectedPropertyNo) {
-    Write-Host "  “KØ‚ÈƒvƒƒpƒeƒB‚ª‚È‚©‚Á‚½‚Ì‚Åì¬“ú or XV“ú‚Ì‚¢‚¸‚ê‚©‚æ‚èŒÃ‚¢•û‚Ì’l‚ğæ“¾Eg—p‚·‚é"
+    Write-Host "  é©åˆ‡ãªãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ãŒãªã‹ã£ãŸã®ã§ä½œæˆæ—¥æ™‚ or æ›´æ–°æ—¥æ™‚ã®ã„ãšã‚Œã‹ã‚ˆã‚Šå¤ã„æ–¹ã®å€¤ã‚’å–å¾—ãƒ»ä½¿ç”¨ã™ã‚‹";
     if($targetFileObject.creationTime -lt $targetFileObject.lastWriteTime) {
-      Write-Host "    ì¬“ú‚Ì•û‚ªŒÃ‚¢ : [" $targetFileObject.creationTime "] < [" $targetFileObject.lastWriteTime "]"
-      $dateTimeStr = $targetFileObject.creationTime.toString("yyyy-MM-dd")
+      Write-Host "    ä½œæˆæ—¥ã®æ–¹ãŒå¤ã„ : [" $targetFileObject.creationTime "] < [" $targetFileObject.lastWriteTime "]";
+      $dateTimeStr = $targetFileObject.creationTime.toString("yyyy-MM-dd");
     }
     else {
-      Write-Host "    XV“ú‚Ì•û‚ªŒÃ‚¢ : [" $targetFileObject.creationTime "] > [" $targetFileObject.lastWriteTime "]"
-      $dateTimeStr = $targetFileObject.lastWriteTime.toString("yyyy-MM-dd")
+      Write-Host "    æ›´æ–°æ—¥ã®æ–¹ãŒå¤ã„ : [" $targetFileObject.creationTime "] > [" $targetFileObject.lastWriteTime "]";
+      $dateTimeStr = $targetFileObject.lastWriteTime.toString("yyyy-MM-dd");
     }
   }
   else {
-    # æ“¾‚µ‚½ƒvƒƒpƒeƒB‚Ì’l‚©‚ç“ú•t‚ğæ“¾‚·‚é
-    Write-Host "  No.$selectedPropertyNo : $selectedPropertyName [$selectedPropertyValue]"
+    # å–å¾—ã—ãŸãƒ—ãƒ­ãƒ‘ãƒ†ã‚£ã®å€¤ã‹ã‚‰æ—¥ä»˜ã‚’å–å¾—ã™ã‚‹
+    Write-Host "  No.$selectedPropertyNo : $selectedPropertyName [$selectedPropertyValue]";
     $dateTimeStr = $selectedPropertyValue.substring(1, 4) `
                  + "-" + $selectedPropertyValue.substring(7, 2) `
-                 + "-" + $selectedPropertyValue.substring(11, 2)
+                 + "-" + $selectedPropertyValue.substring(11, 2);
   }
   
-  # “ú•t‚ÌƒfƒBƒŒƒNƒgƒŠ‚ğì‚é : Out-Null ‚ÉƒpƒCƒv‚·‚é‚±‚Æ‚ÅŒ‹‰Ê‚ğ”ñ•\¦‚É‚·‚é
-  $newDirectoryPath = $targetDirectory + "\" + $dateTimeStr
-  New-Item $newDirectoryPath -ItemType Directory -Force | Out-Null
-  Write-Host "  ƒfƒBƒŒƒNƒgƒŠì¬ [$dateTimeStr]"
+  # æ—¥ä»˜ã®ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’ä½œã‚‹ : Out-Null ã«ãƒ‘ã‚¤ãƒ—ã™ã‚‹ã“ã¨ã§çµæœã‚’éè¡¨ç¤ºã«ã™ã‚‹
+  $newDirectoryPath = $targetDirectory + "\" + $dateTimeStr;
+  New-Item $newDirectoryPath -ItemType Directory -Force | Out-Null;
+  Write-Host "  ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªä½œæˆ [$dateTimeStr]";
   
-  # ƒtƒ@ƒCƒ‹‚ğˆÚ“®‚·‚é
-  Move-Item $targetFile $newDirectoryPath
-  Write-Host "  ˆÚ“® [$newDirectoryPath\$fileName]"
+  # ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ç§»å‹•ã™ã‚‹
+  Move-Item $targetFile $newDirectoryPath;
+  Write-Host "  ç§»å‹• [$newDirectoryPath\$fileName]";
 }
 
-Write-Host "`nˆ—Š®—¹"
+Write-Host "`nå‡¦ç†å®Œäº†";

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
+# ================================================================================
 # ファイルの差分をチェックする
+# ================================================================================
 
 function check_diff() {
   local file_name="$1"
@@ -12,7 +14,6 @@ function check_diff() {
 
 check_diff '.bash_profile'
 check_diff '.bashrc'
-check_diff '.bash_aliases'
 check_diff '.gitconfig'
 check_diff '.hushlogin'
 check_diff '.inputrc'

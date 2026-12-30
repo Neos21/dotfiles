@@ -1,4 +1,9 @@
 Option Explicit
 
-' タスクスケジューラで本ファイルを起動スクリプトにし、WSL を起動しっぱなしの状態に保つ。VBScript を経由することで余計なウィンドウが表示されないようにしている (PowerShell だと Windows Terminal タブとして残ってしまったため)
-CreateObject("WScript.Shell").Run "C:\Windows\System32\wsl.exe -d Ubuntu --exec sleep infinity", 0, False
+' ================================================================================
+' �^�X�N�X�P�W���[���Ŗ{�t�@�C�����N���X�N���v�g�ɂ��AWSL ���N�������ςȂ��̏�Ԃɕۂ�
+' 
+' VBScript ���o�R���邱�Ƃŗ]�v�ȃE�B���h�E���\������Ȃ��悤�ɂ��Ă��� (PowerShell ���� Windows Terminal �^�u�Ƃ��Ďc���Ă��܂�������)
+' ================================================================================
+
+WScript.CreateObject("WScript.Shell").Run "C:\Windows\System32\wsl.exe -d Ubuntu --exec sleep infinity", 0, False

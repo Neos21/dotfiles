@@ -1,7 +1,8 @@
-# ================================================================================
-# Windows WSL2 ‚ÉŠO•”‚©‚ç’¼ÚƒAƒNƒZƒX‚Å‚«‚é‚æ‚¤‚É‚·‚é
+ï»¿# ================================================================================
+# WSL2 ã«å¤–éƒ¨ã‹ã‚‰ç›´æ¥ã‚¢ã‚¯ã‚»ã‚¹ã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹
 # 
 # - https://rcmdnk.com/blog/2021/03/01/computer-windows-network/
+# - å‰Šé™¤ã—ãŸã„å ´åˆã¯ `PS> netsh interface portproxy delete v4tov4 listenport=4200 listenaddress=*` ã®ã‚ˆã†ã«å©ã
 # ================================================================================
 
 if(!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole("Administrators")) {
@@ -9,21 +10,20 @@ if(!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::
   exit;
 }
 
-$ip = bash.exe -c "ip r | tail -n1 | cut -d ' ' -f9"
+$ip = bash.exe -c "ip r | tail -n1 | cut -d ' ' -f9";
 if(!$ip) {
   echo "The Script Exited, the ip address of WSL 2 cannot be found";
   exit;
 }
 
-# All the ports you want to forward separated by comma
-# ŠO•”ŒöŠJ‚µ‚½‚¢ƒ|[ƒg”Ô†‚ğƒJƒ“ƒ}‹æØ‚è‚Å—ñ‹“‚·‚é
+# å¤–éƒ¨å…¬é–‹ã—ãŸã„ãƒãƒ¼ãƒˆç•ªå·ã‚’ã‚«ãƒ³ãƒåŒºåˆ‡ã‚Šã§åˆ—æŒ™ã™ã‚‹
 $ports = @(22,3000,4200,5173,8080);
 $ports_a = $ports -join ",";
 
 # Remove Firewall Exception Rules
 iex "Remove-NetFireWallRule -DisplayName 'WSL 2 Firewall Unlock' ";
 
-# Adding Exception Rules for inbound and outbound Rules
+# Adding Exception Rules For Inbound & Outbound Rules
 iex "New-NetFireWallRule -DisplayName 'WSL 2 Firewall Unlock' -Direction Outbound -LocalPort $ports_a -Action Allow -Protocol TCP";
 iex "New-NetFireWallRule -DisplayName 'WSL 2 Firewall Unlock' -Direction Inbound -LocalPort $ports_a -Action Allow -Protocol TCP";
 
@@ -32,7 +32,5 @@ for($i = 0; $i -lt $ports.length; $i++) {
   iex "netsh interface portproxy add v4tov4 listenport=$port listenaddress=* connectport=$port connectaddress=$ip";
 }
 
-# Show proxies
+# Show Proxies
 iex "netsh interface portproxy show v4tov4";
-
-# íœ‚µ‚½‚¢ê‡‚Í netsh interface portproxy delete v4tov4 listenport=4200 listenaddress=* ‚Ì‚æ‚¤‚É’@‚­

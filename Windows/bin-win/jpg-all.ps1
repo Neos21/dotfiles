@@ -1,14 +1,15 @@
+ï»¿# ================================================================================
+# ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’å®Ÿè¡Œã—ãŸã‚«ãƒ¬ãƒ³ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã«ã‚ã‚‹ HEIC ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ JPG ã«å¤‰æ›ã™ã‚‹
+# 
+# `convert-to-jpg.ps1` ã‚’ä½¿ç”¨ã™ã‚‹
 # ================================================================================
-# ƒXƒNƒŠƒvƒg‚ğÀs‚µ‚½ƒJƒŒƒ“ƒgƒfƒBƒŒƒNƒgƒŠ‚É‚ ‚é HEIC ƒtƒ@ƒCƒ‹‚ğ JPG ‚É•ÏŠ·‚·‚é
-# convert-to-jpg.ps1 ‚ğg—p‚·‚é
-# ================================================================================
 
-# ƒXƒNƒŠƒvƒg‚ğŒÄ‚Ño‚µ‚½ƒJƒŒƒ“ƒgƒfƒBƒŒƒNƒgƒŠ‚ğw’è‚·‚é
-[String]$targetDirectory = Get-Location
+# ã‚¹ã‚¯ãƒªãƒ—ãƒˆã‚’å‘¼ã³å‡ºã—ãŸã‚«ãƒ¬ãƒ³ãƒˆãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’æŒ‡å®šã™ã‚‹
+[String]$targetDirectory = Get-Location;
 
-Write-Host "`nˆ—ŠJn : $targetDirectory"
+Write-Host "`nå‡¦ç†é–‹å§‹ : $targetDirectory";
 
-# ‘ÎÛƒfƒBƒŒƒNƒgƒŠ”z‰º‚Ì HEIC ƒtƒ@ƒCƒ‹‚ğæ“¾‚µ convert-to-jpg.ps1 ‚ğ“K—p‚·‚é
-Get-ChildItem $targetDirectory | Where-Object { $_.Extension.ToLower() -eq ".heic" } | convert-to-jpg.ps1
+# å¯¾è±¡ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªé…ä¸‹ã® HEIC ãƒ•ã‚¡ã‚¤ãƒ«ã‚’å–å¾—ã— `convert-to-jpg.ps1` ã‚’é©ç”¨ã™ã‚‹
+Get-ChildItem $targetDirectory | Where-Object { $_.Extension.ToLower() -eq ".heic" } | convert-to-jpg.ps1;
 
-Write-Host "`nˆ—Š®—¹"
+Write-Host "`nå‡¦ç†å®Œäº†";

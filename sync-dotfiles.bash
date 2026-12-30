@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
+# ================================================================================
 # 各種ファイルをコピーする
+# ================================================================================
 
 function copy_file() {
   local file_name="$1"
@@ -18,7 +20,6 @@ echo "User Home : [${HOME}]"
 
 copy_file '.bash_profile'
 copy_file '.bashrc'
-copy_file '.bash_aliases'
 copy_file '.git-completion.bash'
 copy_file '.git-prompt.bash'
 copy_file '.gitconfig'
