@@ -66,14 +66,9 @@ elif [ "$(uname)" == 'Linux' ]; then
     test -d '/home/linuxbrew/.linuxbrew/' && eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
   fi
   
-  # start・open = xdg-open or wsl-open
-  if type wsl-open > /dev/null 2>&1; then
-    alias start='wsl-open'
-    alias open='wsl-open'
-  else
-    alias start='xdg-open'
-    alias open='xdg-open'
-  fi
+  # start・open = xdg-open
+  alias start='xdg-open'
+  alias open='xdg-open'
   
   # For WSL ----------------------------------------------------------------------
   
@@ -296,6 +291,12 @@ alias tiga='tig --all'
 export NVM_DIR="${HOME}/.nvm"
 test -r "${NVM_DIR}/nvm.sh" && source "${NVM_DIR}/nvm.sh"  # Load nvm
 test -r "${NVM_DIR}/bash_completion" && source "${NVM_DIR}/bash_completion"  # Load nvm Bash Completion
+
+# npm グローバルパッケージを読み込んでからでないと wsl-open の存在が確認できない
+if type wsl-open > /dev/null 2>&1; then
+  alias start='wsl-open'
+  alias open='wsl-open'
+fi
 
 alias n='npm'
 alias ni='npm install --progress=true'
